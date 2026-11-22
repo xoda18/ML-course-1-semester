@@ -1,0 +1,29 @@
+type: marketplace
+title: Mathematics in Deep Learning
+language: English
+summary: |
+  Calculus, linear algebra and probability for deep learning, up to
+  training a simple network.
+programming_language: Python
+programming_language_version: 3.12
+environment: unittest
+content:
+  - Calculus
+  - Linear Algebra
+  - Probability
+  - Training a Network
+additional_files:
+  - name: requirements.txt
+  - name: utils/hidden.py
+  - name: utils/__init__.py
+  - name: utils/cards.py
+  - name: utils/checker.py
+  - name: utils/nb_executor.py
+  - name: utils/run_checks.py
+  - name: utils/prepublish.py
+mode: Study
+vendor:
+  name: JetBrains s.r.o.
+  url: https://plugins.jetbrains.com/vendor/JetBrains
+feedback_link: https://plugins.jetbrains.com/plugin/33838-mathematics-in-deep-learning/reviews
+yaml_version: 6
