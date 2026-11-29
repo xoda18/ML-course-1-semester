@@ -1,6 +1,6 @@
 import marimo
 
-__generated_with = "0.23.16"
+__generated_with = "0.25.1"
 app = marimo.App(width="full")
 
 
@@ -31,14 +31,12 @@ def _():
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md(
-        r"""
-        # Pseudo-inverse Matrix Derivation
+    mo.md(r"""
+    # Pseudo-inverse Matrix Derivation
 
-        Order the cards to derive the pseudo-inverse solution of linear
-        regression from the MSE gradient.
-        """
-    )
+    Order the cards to derive the pseudo-inverse solution of linear
+    regression from the MSE gradient.
+    """)
     return
 
 
@@ -57,7 +55,7 @@ def _(CARDS, get_order, mo, set_order, utils):
 
 
 @app.cell(hide_code=True)
-def _(down_buttons, up_buttons, utils, widget):
+def _(down_buttons, up_buttons, widget):
     # Referencing both arrays in another cell keeps their callbacks registered.
     _controls = down_buttons, up_buttons
 

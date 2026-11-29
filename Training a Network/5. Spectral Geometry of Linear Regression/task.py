@@ -1,6 +1,6 @@
 import marimo
 
-__generated_with = "0.24.0"
+__generated_with = "0.25.1"
 app = marimo.App(width="full")
 
 
@@ -56,62 +56,68 @@ def _():
     else:
         SAVED_STATE = {}
     return (
-        BASE_EXTENT, CONTOUR_COLORS, CONTOUR_LEVELS, GRADIENT_STEPS,
-        MAX_EIGENVALUE, MIN_EIGENVALUE, SAVED_STATE, contour_angles, json,
-        mo, noise_samples, np, utils,
+        BASE_EXTENT,
+        CONTOUR_COLORS,
+        CONTOUR_LEVELS,
+        GRADIENT_STEPS,
+        MAX_EIGENVALUE,
+        MIN_EIGENVALUE,
+        SAVED_STATE,
+        contour_angles,
+        json,
+        mo,
+        noise_samples,
+        np,
+        utils,
     )
 
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md(
-        r"""
-        # Spectral Geometry of Linear Regression
+    mo.md(r"""
+    # Spectral Geometry of Linear Regression
 
-        Explore how the eigenvalues of $X^T X$ shape the loss landscape of linear regression, then choose eigenvalues that make gradient descent converge as fast as possible.
-        """
-    )
+    Explore how the eigenvalues of $X^T X$ shape the loss landscape of linear regression, then choose eigenvalues that make gradient descent converge as fast as possible.
+    """)
     return
 
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md(
-        r"""
-        # Spectral Geometry of Linear Regression
+    mo.md(r"""
+    # Spectral Geometry of Linear Regression
 
-        Before analyzing linear regression carefully, it helps to see the
-        geometry hidden inside $X^T X$.
+    Before analyzing linear regression carefully, it helps to see the
+    geometry hidden inside $X^T X$.
 
-        ## The canonical decomposition of $X^T X$
+    ## The canonical decomposition of $X^T X$
 
-        For any real design matrix $X$, the matrix
+    For any real design matrix $X$, the matrix
 
-        $$A = X^T X$$
+    $$A = X^T X$$
 
-        is symmetric and positive semidefinite. By the spectral theorem, it
-        has an orthogonal eigendecomposition
+    is symmetric and positive semidefinite. By the spectral theorem, it
+    has an orthogonal eigendecomposition
 
-        $$X^T X = Q \Lambda Q^T,$$
+    $$X^T X = Q \Lambda Q^T,$$
 
-        often remembered informally as a rotation-reflection matrix $Q$, a
-        diagonal scaling matrix $\Lambda$, and the inverse rotation $Q^T$.
-        In this demo we write the diagonal matrix as $L$.
+    often remembered informally as a rotation-reflection matrix $Q$, a
+    diagonal scaling matrix $\Lambda$, and the inverse rotation $Q^T$.
+    In this demo we write the diagonal matrix as $L$.
 
-        The pieces have precise roles:
+    The pieces have precise roles:
 
-        - $Q$ is orthogonal: $Q^TQ = QQ^T = I$. Its columns are
-          perpendicular unit eigenvectors.
-        - $L = \operatorname{diag}(\lambda_1, \lambda_2)$ contains the
-          eigenvalues of $X^T X$.
-        - Because $X^T X$ is positive semidefinite, every eigenvalue is
-          nonnegative.
-        - The quadratic landscape $w^T X^T Xw$ is flat in directions with
-          small eigenvalues and steep in directions with large eigenvalues.
-        - If an eigenvalue is zero or very close to zero, the inverse or
-          pseudo-inverse can strongly amplify even small noise.
-        """
-    )
+    - $Q$ is orthogonal: $Q^TQ = QQ^T = I$. Its columns are
+      perpendicular unit eigenvectors.
+    - $L = \operatorname{diag}(\lambda_1, \lambda_2)$ contains the
+      eigenvalues of $X^T X$.
+    - Because $X^T X$ is positive semidefinite, every eigenvalue is
+      nonnegative.
+    - The quadratic landscape $w^T X^T Xw$ is flat in directions with
+      small eigenvalues and steep in directions with large eigenvalues.
+    - If an eigenvalue is zero or very close to zero, the inverse or
+      pseudo-inverse can strongly amplify even small noise.
+    """)
     return
 
 
@@ -278,36 +284,34 @@ def _(CONTOUR_COLORS, landscape_state, mo):
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md(
-        r"""
-        ## Build $Q$, build $L$, and watch the landscape
+    mo.md(r"""
+    ## Build $Q$, build $L$, and watch the landscape
 
-        The angle control rotates the first eigenvector of the
-        two-dimensional $Q$ matrix. The eigenvalue controls set
-        $\lambda_1$ and $\lambda_2$ directly, so smaller values make that
-        direction flatter and more noise-sensitive. Together they create
+    The angle control rotates the first eigenvector of the
+    two-dimensional $Q$ matrix. The eigenvalue controls set
+    $\lambda_1$ and $\lambda_2$ directly, so smaller values make that
+    direction flatter and more noise-sensitive. Together they create
 
-        $$X^T X = QLQ^T.$$
+    $$X^T X = QLQ^T.$$
 
-        The contour plot shows levels of $w^T X^T Xw$. The solid colored
-        arrows are unit eigenvectors, and the dashed colored axes have
-        length $1 / \sqrt{\lambda_i}$. The orange path shows 20 gradient
-        descent steps on the same quadratic. The pink points show
-        pseudo-inverse solutions to
+    The contour plot shows levels of $w^T X^T Xw$. The solid colored
+    arrows are unit eigenvectors, and the dashed colored axes have
+    length $1 / \sqrt{\lambda_i}$. The orange path shows 20 gradient
+    descent steps on the same quadratic. The pink points show
+    pseudo-inverse solutions to
 
-        $$Xw = \varepsilon, \qquad w = (X^T X)^+X^T\varepsilon,$$
+    $$Xw = \varepsilon, \qquad w = (X^T X)^+X^T\varepsilon,$$
 
-        where $\varepsilon$ is random noise -- one different $\varepsilon$
-        vector per gradient descent step. When an eigenvalue is small,
-        those errors can become surprisingly large weights.
+    where $\varepsilon$ is random noise -- one different $\varepsilon$
+    vector per gradient descent step. When an eigenvalue is small,
+    those errors can become surprisingly large weights.
 
-        Use the controls to look for the eigenvalues that make gradient
-        descent converge as fast as possible. The relevant warning light
-        is the condition number
+    Use the controls to look for the eigenvalues that make gradient
+    descent converge as fast as possible. The relevant warning light
+    is the condition number
 
-        $$\kappa = \frac{\max(\lambda_1, \lambda_2)}{\min(\lambda_1, \lambda_2)}.$$
-        """
-    )
+    $$\kappa = \frac{\max(\lambda_1, \lambda_2)}{\min(\lambda_1, \lambda_2)}.$$
+    """)
     return
 
 
@@ -361,28 +365,32 @@ def _(
         [angle_slider, lambda_1_slider, lambda_2_slider, _plot, _status],
         gap=1,
     )
-    return angle_degrees, chosen_lambda_1, chosen_lambda_2, condition_number, landscape_tab
+    return (
+        angle_degrees,
+        chosen_lambda_1,
+        chosen_lambda_2,
+        condition_number,
+        landscape_tab,
+    )
 
 
 @app.cell(hide_code=True)
-def _(landscape_tab, mo):
-    mo.md(
-        r"""
-        ## Task: make gradient descent as fast as possible
+def _(mo):
+    mo.md(r"""
+    ## Task: make gradient descent as fast as possible
 
-        For a two-dimensional quadratic loss with Hessian geometry
-        controlled by eigenvalues $\lambda_1$ and $\lambda_2$, gradient
-        descent converges fastest when the landscape is as round as
-        possible. Use the sliders above to choose eigenvalues in
-        $[0.1, 10]$ that make gradient descent as fast as possible --
-        your answer is read directly from wherever the sliders are
-        currently set (no code to write). There's no live right/wrong
-        feedback; only the actual submission is graded on the condition
-        number
+    For a two-dimensional quadratic loss with Hessian geometry
+    controlled by eigenvalues $\lambda_1$ and $\lambda_2$, gradient
+    descent converges fastest when the landscape is as round as
+    possible. Use the sliders above to choose eigenvalues in
+    $[0.1, 10]$ that make gradient descent as fast as possible --
+    your answer is read directly from wherever the sliders are
+    currently set (no code to write). There's no live right/wrong
+    feedback; only the actual submission is graded on the condition
+    number
 
-        $$\kappa = \frac{\lambda_{max}}{\lambda_{min}}.$$
-        """
-    )
+    $$\kappa = \frac{\lambda_{max}}{\lambda_{min}}.$$
+    """)
     return
 
 
@@ -412,30 +420,27 @@ def _(
     _answer = {"condition_number": np.array(float(condition_number))}
     utils.checker.save_npz(_answer, utils.checker.get_data_dir() / "answer.npz")
 
-
     return
 
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md(
-        r"""
-        ## Conclusion
+    mo.md(r"""
+    ## Conclusion
 
-        The eigenvalues of $X^T X$ control the practical difficulty of
-        linear regression. Large differences between eigenvalues make the
-        loss landscape long and narrow, so gradient descent may move
-        slowly or awkwardly unless the step size is chosen with care.
-        Very small eigenvalues also make the pseudo-inverse unstable: tiny
-        noise in $Xw = \varepsilon$ can be amplified into large changes in
-        $w$.
+    The eigenvalues of $X^T X$ control the practical difficulty of
+    linear regression. Large differences between eigenvalues make the
+    loss landscape long and narrow, so gradient descent may move
+    slowly or awkwardly unless the step size is chosen with care.
+    Very small eigenvalues also make the pseudo-inverse unstable: tiny
+    noise in $Xw = \varepsilon$ can be amplified into large changes in
+    $w$.
 
-        So both optimization and closed-form solving depend on the same
-        geometry. Gradient descent does not always work well, and even
-        the pseudo-inverse is not always stable; the eigenvalues of
-        $X^T X$ are the warning lights.
-        """
-    )
+    So both optimization and closed-form solving depend on the same
+    geometry. Gradient descent does not always work well, and even
+    the pseudo-inverse is not always stable; the eigenvalues of
+    $X^T X$ are the warning lights.
+    """)
     return
 
 

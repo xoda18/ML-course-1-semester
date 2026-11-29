@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+__marimo__/
+state.npz
+.DS_Store
+.idea/.author_contents_storage_db*
